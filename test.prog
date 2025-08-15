@@ -1,0 +1,16 @@
+int a;
+float b;
+double c;
+
+a = 1.3;
+b = 2.5;
+c = a + b * 2;
+
+printf(a);
+printf(b);
+printf(c);
+
+if (a > 3) printf(a);
+else printf(b);
+
+for (a = 0; a < 7; a = a + 1;) printf(a);
