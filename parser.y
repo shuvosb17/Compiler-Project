@@ -17,20 +17,16 @@ int yyerror(const char *s);
 
 /* ----------- Tokens ----------- */
 %token <num> NUMBER
-%token <id> ID
+%token <id>  ID
 %token INT FLOAT DOUBLE IF ELSE FOR PRINTF
 %token EQ NE LT GT LE GE
 
-/* ----------- Operator Precedence ----------- */
-%left EQ NE
-%left LT GT LE GE
-%left '+' '-'
-%left '*' '/'
+/* ----------- Dangling-else handling ----------- */
 %nonassoc LOWER_THAN_ELSE
 %nonassoc ELSE
 
 /* ----------- Nonterminal Types ----------- */
-%type <node> program statement expr
+%type <node> program statement expr rel sum prod primary
 %type <stmt_list> stmt_list
 
 %%
@@ -69,20 +65,46 @@ statement:
     | '{' stmt_list '}'              { $$ = make_stmt_list($2.stmts, $2.count); }
 ;
 
+/* ---------------- Expression (Left-Recursive, Strict) ----------------
+   Precedence (low → high):
+     rel  : ==, !=, <, >, <=, >=
+     sum  : +, -
+     prod : *, /
+     primary : NUMBER | ID | (expr)
+
+   NOTE: No unary '+' or '-' allowed → '= + b * 2' will be a syntax error.
+------------------------------------------------------------------------ */
+
 expr:
-      NUMBER                { $$ = make_float($1); } /* NUMBER is double */
-    | ID                    { $$ = make_var($1); }
-    | expr '+' expr         { $$ = make_binop('+', $1, $3); }
-    | expr '-' expr         { $$ = make_binop('-', $1, $3); }
-    | expr '*' expr         { $$ = make_binop('*', $1, $3); }
-    | expr '/' expr         { $$ = make_binop('/', $1, $3); }
-    | expr EQ expr          { $$ = make_binop('=', $1, $3); }
-    | expr NE expr          { $$ = make_binop('n', $1, $3); }
-    | expr LT expr          { $$ = make_binop('<', $1, $3); }
-    | expr GT expr          { $$ = make_binop('>', $1, $3); }
-    | expr LE expr          { $$ = make_binop('l', $1, $3); }
-    | expr GE expr          { $$ = make_binop('g', $1, $3); }
-    | '(' expr ')'          { $$ = $2; }
+      rel
+;
+
+rel:
+      rel EQ sum          { $$ = make_binop('=', $1, $3); }
+    | rel NE sum          { $$ = make_binop('n', $1, $3); }
+    | rel LT sum          { $$ = make_binop('<', $1, $3); }
+    | rel GT sum          { $$ = make_binop('>', $1, $3); }
+    | rel LE sum          { $$ = make_binop('l', $1, $3); }
+    | rel GE sum          { $$ = make_binop('g', $1, $3); }
+    | sum
+;
+
+sum:
+      sum '+' prod        { $$ = make_binop('+', $1, $3); }
+    | sum '-' prod        { $$ = make_binop('-', $1, $3); }
+    | prod
+;
+
+prod:
+      prod '*' primary    { $$ = make_binop('*', $1, $3); }
+    | prod '/' primary    { $$ = make_binop('/', $1, $3); }
+    | primary
+;
+
+primary:
+      NUMBER              { $$ = make_float($1); }   /* numbers are double */
+    | ID                  { $$ = make_var($1); }
+    | '(' expr ')'        { $$ = $2; }
 ;
 
 %%
