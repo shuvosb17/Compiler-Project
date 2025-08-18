@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>     
 #include "ast.h"
 
 int yyparse(void);
@@ -17,8 +19,16 @@ int main(int argc, char **argv) {
     yyin = f;
 
     if (yyparse() == 0 && root) {
-        /* eval only once here */
+        printf("\n\n========== Mini Compiler Execution ==========\n");
+        printf("File: %s\n", argv[1]);
+
+        time_t t;               
+        time(&t);               
+        printf("Time: %s", ctime(&t));  
+
+        printf("--------------------------------------------\n");
         eval(root);
+        printf("============================================\n\n");
     }
 
     fclose(f);
