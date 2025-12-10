@@ -1,6 +1,3 @@
-# Mini Compiler Studio - Beautiful Web Frontend
-
-A modern, beautiful web-based interface for your mini-compiler with syntax highlighting, real-time editing, and a professional IDE-like experience.
 
 ## 🌟 Features
 
@@ -228,4 +225,3 @@ This frontend is part of your mini-compiler project.
 
 ---
 
-Enjoy your beautiful Mini Compiler Studio! 🎉
