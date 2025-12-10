@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Compiler Studio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <h1>Mini Compiler Studio</h1>
+                </div>
+                <div class="status-badge" id="statusBadge">
+                    <i class="fas fa-circle"></i>
+                    <span>Ready</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-secondary" id="examplesBtn">
+                    <i class="fas fa-book"></i>
+                    Examples
+                </button>
+                <button class="btn btn-secondary" id="clearBtn">
+                    <i class="fas fa-eraser"></i>
+                    Clear
+                </button>
+                <button class="btn btn-primary" id="runBtn">
+                    <i class="fas fa-play"></i>
+                    Run Code
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Editor Section -->
+            <div class="editor-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-file-code"></i>
+                        <span>Code Editor</span>
+                    </div>
+                    <div class="editor-actions">
+                        <button class="icon-btn" id="formatBtn" title="Format Code">
+                            <i class="fas fa-align-left"></i>
+                        </button>
+                        <button class="icon-btn" id="downloadBtn" title="Download Code">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="icon-btn" id="uploadBtn" title="Upload File">
+                            <i class="fas fa-upload"></i>
+                        </button>
+                        <input type="file" id="fileInput" accept=".prog,.txt" style="display: none;">
+                    </div>
+                </div>
+                <div class="editor-wrapper">
+                    <div class="line-numbers" id="lineNumbers"></div>
+                    <textarea id="codeEditor" class="code-editor" spellcheck="false" placeholder="Write your code here...
+
+// Example:
+int x;
+float y;
+
+x = 10;
+y = 20.5;
+
+printf(x + y);"></textarea>
+                </div>
+            </div>
+
+            <!-- Output Section -->
+            <div class="output-section">
+                <div class="section-header">
+                    <div class="section-title">
+                        <i class="fas fa-terminal"></i>
+                        <span>Output Console</span>
+                    </div>
+                    <div class="output-actions">
+                        <button class="icon-btn" id="clearOutputBtn" title="Clear Output">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        <button class="icon-btn" id="copyOutputBtn" title="Copy Output">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="output-wrapper">
+                    <div id="outputConsole" class="output-console">
+                        <div class="welcome-message">
+                            <i class="fas fa-rocket"></i>
+                            <h3>Welcome to Mini Compiler Studio!</h3>
+                            <p>Write your code in the editor and click "Run Code" to see the results.</p>
+                            <div class="feature-list">
+                                <div class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Variable declarations (int, float, double)</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Arithmetic operations (+, -, *, /)</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Conditional statements (if-else)</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Loops (for)</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Output function (printf)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <div class="info-panel" id="infoPanel">
+            <div class="info-header">
+                <h3><i class="fas fa-info-circle"></i> Language Reference</h3>
+                <button class="close-btn" id="closeInfoBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="info-content">
+                <div class="info-section">
+                    <h4>Data Types</h4>
+                    <code>int x;</code>
+                    <code>float y;</code>
+                    <code>double z;</code>
+                </div>
+                <div class="info-section">
+                    <h4>Operators</h4>
+                    <p>Arithmetic: <code>+ - * /</code></p>
+                    <p>Comparison: <code>== != &lt; &gt; &lt;= &gt;=</code></p>
+                </div>
+                <div class="info-section">
+                    <h4>Control Flow</h4>
+                    <code>if (condition) statement;</code>
+                    <code>if (condition) statement; else statement;</code>
+                    <code>for (init; condition; increment;) statement;</code>
+                </div>
+                <div class="info-section">
+                    <h4>Output</h4>
+                    <code>printf(expression);</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Examples Modal -->
+        <div class="modal" id="examplesModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-book"></i> Code Examples</h2>
+                    <button class="close-btn" id="closeModalBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="example-card" data-example="basic">
+                        <h3><i class="fas fa-play-circle"></i> Basic Operations</h3>
+                        <p>Variable declarations and basic arithmetic</p>
+                    </div>
+                    <div class="example-card" data-example="conditional">
+                        <h3><i class="fas fa-code-branch"></i> Conditional Statements</h3>
+                        <p>If-else statements and comparisons</p>
+                    </div>
+                    <div class="example-card" data-example="loop">
+                        <h3><i class="fas fa-sync"></i> For Loops</h3>
+                        <p>Iteration and loop constructs</p>
+                    </div>
+                    <div class="example-card" data-example="complex">
+                        <h3><i class="fas fa-layer-group"></i> Complex Example</h3>
+                        <p>Combining multiple features</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
